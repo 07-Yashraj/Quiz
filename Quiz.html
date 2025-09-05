@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizWiz - Interactive Quiz Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .option {
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            transform: scale(1.02);
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="container max-w-4xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">Quiz<span class="text-yellow-400">Wiz</span></h1>
+            <p class="text-blue-200">Test your knowledge with our interactive quiz platform</p>
+        </header>
+        <main>
+            <div id="start-screen" class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 card">
+                <div class="text-center mb-6">
+                    <div class="floating inline-block p-4 bg-blue-100 rounded-full mb-4">
+                        <i class="fas fa-brain text-blue-600 text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Ready for the Challenge?</h2>
+                    <p class="text-gray-600 mt-2">Answer 10 questions and see how you score!</p>
+                </div>
+                <div class="mb-6">
+                    <div class="flex items-center mb-4 p-3 bg-blue-50 rounded-lg">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-list text-blue-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="font-semibold text-gray-800">10 Questions</h3>
+                            <p class="text-sm text-gray-600">Multiple choice format</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4 p-3 bg-green-50 rounded-lg">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                            <i class="fas fa-clock text-green-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="font-semibold text-gray-800">Timed</h3>
+                            <p class="text-sm text-gray-600">30 seconds per question</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                            <i class="fas fa-trophy text-purple-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="font-semibold text-gray-800">Earn Points</h3>
+                            <p class="text-sm text-gray-600">Score based on correct answers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button id="start-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                        Start Quiz
+                    </button>
+                </div>
+            </div>
+            <div id="quiz-screen" class="hidden bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                            Question: <span id="question-num">1</span>/10
+                        </span>
+                    </div>
+                    <div>
+                        <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                            Time: <span id="time">30</span>s
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-8">
+                    <div id="progress-bar" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 10%"></div>
+                </div>
+                <h2 id="question" class="text-xl md:text-2xl font-bold text-gray-800 mb-6">Which language runs in a web browser?</h2>
+                <div class="space-y-4 mb-8">
+                    <div class="option p-4 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 border border-blue-100">
+                        <p class="text-gray-800">Java</p>
+                    </div>
+                    <div class="option p-4 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 border border-blue-100">
+                        <p class="text-gray-800">C</p>
+                    </div>
+                    <div class="option p-4 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 border border-blue-100">
+                        <p class="text-gray-800">Python</p>
+                    </div>
+                    <div class="option p-4 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 border border-blue-100">
+                        <p class="text-gray-800">JavaScript</p>
+                    </div>
+                </div>
+                <div class="flex justify-between">
+                    <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300">
+                        Next Question <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="result-screen" class="hidden bg-white rounded-2xl shadow-2xl p-6 md:p-8 text-center card">
+                <div class="mb-6">
+                    <div class="inline-block p-4 bg-green-100 rounded-full mb-4">
+                        <i class="fas fa-trophy text-yellow-500 text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Quiz Completed!</h2>
+                    <p class="text-gray-600 mt-2">Here's how you performed</p>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-6 mb-8">
+                    <div class="text-5xl font-bold text-blue-600 mb-2"><span id="score">0</span>/10</div>
+                    <p class="text-gray-600">Correct Answers</p>
+                    
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4 mx-auto max-w-xs">
+                        <div id="score-bar" class="progress-bar bg-green-600 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="flex justify-center space-x-4">
+                    <button id="restart-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-lg transition duration-300">
+                        <i class="fas fa-redo mr-2"></i> Try Again
+                    </button>
+                    <button id="share-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-5 rounded-lg transition duration-300">
+                        <i class="fas fa-share-alt mr-2"></i> Share
+                    </button>
+                </div>
+            </div>
+        </main>
+        <footer class="text-center mt-8">
+            <p class="text-blue-200 text-sm">Built with <i class="fas fa-heart text-red-400"></i> using HTML, Tailwind CSS, and JavaScript</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startScreen = document.getElementById('start-screen');
+            const quizScreen = document.getElementById('quiz-screen');
+            const resultScreen = document.getElementById('result-screen');
+            const startBtn = document.getElementById('start-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const shareBtn = document.getElementById('share-btn');
+            const questionElement = document.getElementById('question');
+            const questionNumElement = document.getElementById('question-num');
+            const timeElement = document.getElementById('time');
+            const progressBar = document.getElementById('progress-bar');
+            const scoreElement = document.getElementById('score');
+            const scoreBar = document.getElementById('score-bar');
+            const options = document.querySelectorAll('.option');
+            let currentQuestion = 0;
+            let score = 0;
+            let timeLeft = 30;
+            let timer;
+            const questions = [
+                {
+                    question: "Which language runs in a web browser?",
+                    options: ["Java", "C", "Python", "JavaScript"],
+                    answer: 3
+                },
+                {
+                    question: "What does CSS stand for?",
+                    options: ["Central Style Sheets", "Cascading Style Sheets", "Cascading Simple Sheets", "Cars SUVs Sailboats"],
+                    answer: 1
+                },
+                {
+                    question: "What does HTML stand for?",
+                    options: ["Hypertext Markup Language", "Hypertext Markdown Language", "Hyperloop Machine Language", "Helicopters Terminal Motorboats Lamborginis"],
+                    answer: 0
+                },
+                {
+                    question: "Which of these is a JavaScript framework?",
+                    options: ["Django", "Flask", "React", "Ruby on Rails"],
+                    answer: 2
+                },
+                {
+                    question: "What year was JavaScript launched?",
+                    options: ["1996", "1995", "1994", "None of the above"],
+                    answer: 1
+                },
+                {
+                    question: "Which tool can you use to ensure code quality?",
+                    options: ["Angular", "jQuery", "RequireJS", "ESLint"],
+                    answer: 3
+                },
+                {
+                    question: "Which HTML attribute is used to define inline styles?",
+                    options: ["class", "styles", "style", "font"],
+                    answer: 2
+                },
+                {
+                    question: "How do you create a function in JavaScript?",
+                    options: ["function = myFunction()", "function myFunction()", "function:myFunction()", "create myFunction()"],
+                    answer: 1
+                },
+                {
+                    question: "Which property is used to change the background color?",
+                    options: ["bgcolor", "background-color", "color-background", "backgroundColor"],
+                    answer: 1
+                },
+                {
+                    question: "Which operator is used to assign a value to a variable?",
+                    options: ["*", "=", "-", "x"],
+                    answer: 1
+                }
+            ];
+            startBtn.addEventListener('click', startQuiz);
+            nextBtn.addEventListener('click', nextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            shareBtn.addEventListener('click', shareResults);
+            
+            options.forEach((option, index) => {
+                option.addEventListener('click', () => selectOption(index));
+            });
+            function startQuiz() {
+                startScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+                currentQuestion = 0;
+                score = 0;
+                loadQuestion();
+                startTimer();
+            }
+            function loadQuestion() {
+                if (currentQuestion < questions.length) {
+                    const question = questions[currentQuestion];
+                    questionElement.textContent = question.question;
+                    questionNumElement.textContent = currentQuestion + 1;
+                    
+                    options.forEach((option, index) => {
+                        option.querySelector('p').textContent = question.options[index];
+                    });
+                    
+                    progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+                } else {
+                    showResults();
+                }
+            }
+
+            function selectOption(index) {
+                const question = questions[currentQuestion];
+                if (index === question.answer) {
+                    options[index].classList.add('bg-green-100', 'border-green-400');
+                    score++;
+                } else {
+                    options[index].classList.add('bg-red-100', 'border-red-400');
+                    options[question.answer].classList.add('bg-green-100', 'border-green-400');
+                }
+                
+                options.forEach(option => {
+                    option.classList.remove('hover:bg-blue-100');
+                    option.style.cursor = 'default';
+                });
+                
+                clearInterval(timer);
+                nextBtn.disabled = false;
+            }
+
+            function nextQuestion() {
+                options.forEach(option => {
+                    option.className = 'option p-4 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 border border-blue-100';
+                });
+                
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                    startTimer();
+                    nextBtn.disabled = true;
+                } else {
+                    showResults();
+                }
+            }
+
+            function startTimer() {
+                timeLeft = 30;
+                timeElement.textContent = timeLeft;
+                clearInterval(timer);
+                
+                timer = setInterval(() => {
+                    timeLeft--;
+                    timeElement.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        nextQuestion();
+                    }
+                }, 1000);
+            }
+            function showResults() {
+                quizScreen.classList.add('hidden');
+                resultScreen.classList.remove('hidden');
+                
+                scoreElement.textContent = score;
+                const percentage = (score / questions.length) * 100;
+                scoreBar.style.width = `${percentage}%`;
+            }
+
+            function restartQuiz() {
+                resultScreen.classList.add('hidden');
+                startScreen.classList.remove('hidden');
+            }
+
+            function shareResults() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'QuizWiz Results',
+                        text: `I scored ${score}/${questions.length} on QuizWiz!`,
+                        url: window.location.href
+                    })
+                    .catch(error => {
+                        alert('Sharing failed. Please try again.');
+                    });
+                } else {
+                    alert('Web Share API not supported in your browser. You can manually share the page URL.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
